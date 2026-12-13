@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10131c">
+<title>AI Command Center</title>
+<style>
+:root {
+  --bg:#10131c; --panel:#191e2b; --panel2:#202738;
+  --text:#f3f5fa; --muted:#9aa5b8; --accent:#8b9cff;
+  --line:#2c3548; --green:#73d6ad;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:Arial,sans-serif; padding:20px;
+}
+main { max-width:900px; margin:auto; }
+header { margin-bottom:22px; }
+h1 { font-size:27px; margin:0 0 7px; }
+h2 { font-size:19px; margin:0 0 14px; }
+h3 { font-size:15px; margin:0 0 8px; }
+p { color:var(--muted); line-height:1.5; }
+.small { font-size:12px; color:var(--muted); }
+nav {
+  display:flex; gap:8px; overflow-x:auto; padding-bottom:14px;
+}
+nav button {
+  white-space:nowrap; background:var(--panel2);
+  color:var(--muted); border:1px solid var(--line);
+  border-radius:10px; padding:10px 14px;
+}
+nav button.active { background:var(--accent); color:#10131c; }
+button {
+  cursor:pointer; font-weight:600; font-size:13px;
+}
+.panel {
+  background:var(--panel); border:1px solid var(--line);
+  border-radius:15px; padding:17px; margin-bottom:14px;
+}
+.grid {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.stat { background:var(--panel2); border-radius:12px; padding:14px; }
+.stat strong { display:block; font-size:24px; margin-top:7px; }
+input, textarea {
+  width:100%; background:var(--panel2); color:var(--text);
+  border:1px solid var(--line); border-radius:9px;
+  padding:12px; margin:5px 0 10px; font:inherit;
+}
+textarea { min-height:110px; resize:vertical; }
+.primary {
+  background:var(--accent); color:#10131c; border:0;
+  border-radius:9px; padding:11px 15px;
+}
+.secondary {
+  background:var(--panel2); color:var(--text);
+  border:1px solid var(--line); border-radius:9px;
+  padding:9px 12px;
+}
+.task {
+  display:flex; align-items:center; gap:10px;
+  padding:11px 0; border-bottom:1px solid var(--line);
+}
+.task:last-child { border-bottom:0; }
+.task span { flex:1; overflow-wrap:anywhere; }
+.task.done span { text-decoration:line-through; color:var(--muted); }
+.task input { width:auto; margin:0; }
+.delete { color:#ff9c9c; background:none; border:0; }
+.checkline {
+  display:flex; gap:10px; align-items:center;
+  padding:10px 0; border-bottom:1px solid var(--line);
+}
+.checkline input { width:auto; margin:0; }
+.page { display:none; }
+.page.active { display:block; }
+.item {
+  padding:12px 0; border-bottom:1px solid var(--line);
+}
+.item:last-child { border:0; }
+footer { text-align:center; margin:25px 0; }
+@media(max-width:550px) {
+  body { padding:14px; }
+  .grid { grid-template-columns:1fr 1fr; }
+  h1 { font-size:23px; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="small">YOUR PERSONAL WORKSPACE</p>
+  <h1>AI Command Center</h1>
+  <p id="today"></p>
+</header>
+
+<nav>
+  <button class="active" data-page="home">Home</button>
+  <button data-page="tasks">Tasks</button>
+  <button data-page="training">Training</button>
+  <button data-page="school">School</button>
+  <button data-page="creator">Creator</button>
+</nav>
+
+<section id="home" class="page active">
+  <div class="panel">
+    <h2>Welcome back.</h2>
+    <p>Your personal dashboard is ready. Plan your day, track your work, and keep everything organized.</p>
+  </div>
+  <div class="grid">
+    <div class="stat">
+      <span class="small">Tasks completed</span>
+      <strong id="completedCount">0</strong>
+    </div>
+    <div class="stat">
+      <span class="small">Tasks remaining</span>
+      <strong id="remainingCount">0</strong>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <h2>Today's focus</h2>
+    <p>Choose your most important goal for today.</p>
+    <input id="focusInput" placeholder="What matters most today?">
+    <button class="primary" onclick="saveFocus()">Save focus</button>
+    <p id="focusDisplay"></p>
+  </div>
+  <div class="panel">
+    <h2>Quick actions</h2>
+    <button class="secondary" onclick="showPage('tasks')">+ Add a task</button>
+    <button class="secondary" onclick="showPage('training')">View training</button>
+    <button class="secondary" onclick="showPage('school')">Open school notes</button>
+  </div>
+</section>
+
+<section id="tasks" class="page">
+  <div class="panel">
+    <h2>Task Manager</h2>
+    <p>Add things you need to get done.</p>
+    <input id="taskInput" placeholder="Enter a task...">
+    <button class="primary" onclick="addTask()">Add task</button>
+    <div id="taskList" style="margin-top:15px"></div>
+  </div>
+</section>
+
+<section id="training" class="page">
+  <div class="panel">
+    <h2>Training Tracker</h2>
+    <p>Check off activities when completed. Adjust the list to match your actual training and recovery needs.</p>
+    <div id="trainingList"></div>
+    <p class="small">Take rest when needed. Don't push through pain or unusual exhaustion.</p>
+  </div>
+  <div class="panel">
+    <h2>Training notes</h2>
+    <textarea id="trainingNotes" placeholder="How did training feel? What would you like to improve?"></textarea>
+    <button class="primary" onclick="saveText('trainingNotes')">Save notes</button>
+  </div>
+</section>
+
+<section id="school" class="page">
+  <div class="panel">
+    <h2>School Planner</h2>
+    <p>Keep assignment details, review topics, and reminders here.</p>
+    <textarea id="schoolNotes" placeholder="Assignments, deadlines, topics to review..."></textarea>
+    <button class="primary" onclick="saveText('schoolNotes')">Save school notes</button>
+  </div>
+</section>
+
+<section id="creator" class="page">
+  <div class="panel">
+    <h2>Creator Workspace</h2>
+    <p>Save video concepts, hooks, and editing ideas.</p>
+    <textarea id="creatorNotes" placeholder="Video ideas, scripts, hooks, editing plans..."></textarea>
+    <button class="primary" onclick="saveText('creatorNotes')">Save creator notes</button>
+  </div>
+</section>
+
+<footer class="small">
+  AI Command Center · Version 1.0 · Your personal workspace
+</footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function getData(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value === null ? fallback : JSON.parse(value);
+  } catch {
+    return fallback;
+  }
+}
+function putData(key, value) {
+  localStorage.setItem(key, JSON.stringify(value));
+}
+
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(el =>
+    el.classList.toggle("active", el.id === page)
+  );
+  document.querySelectorAll("nav button").forEach(btn =>
+    btn.classList.toggle("active", btn.dataset.page === page)
+  );
+}
+document.querySelectorAll("nav button").forEach(btn => {
+  btn.addEventListener("click", () => showPage(btn.dataset.page));
+});
+
+$("today").textContent = new Date().toLocaleDateString(undefined, {
+  weekday:"long", year:"numeric", month:"long", day:"numeric"
+});
+
+let tasks = getData("acc_tasks", []);
+function renderTasks() {
+  $("taskList").innerHTML = "";
+  tasks.forEach((task, index) => {
+    const row = document.createElement("div");
+    row.className = "task" + (task.done ? " done" : "");
+
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.checked = task.done;
+    check.addEventListener("change", () => {
+      tasks[index].done = check.checked;
+      putData("acc_tasks", tasks);
+      renderTasks();
+    });
+
+    const label = document.createElement("span");
+    label.textContent = task.text;
+
+    const remove = document.createElement("button");
+    remove.className = "delete";
+    remove.textContent = "Delete";
+    remove.addEventListener("click", () => {
+      tasks.splice(index, 1);
+      putData("acc_tasks", tasks);
+      renderTasks();
+    });
+
+    row.append(check, label, remove);
+    $("taskList").appendChild(row);
+  });
+
+  $("completedCount").textContent = tasks.filter(t => t.done).length;
+  $("remainingCount").textContent = tasks.filter(t => !t.done).length;
+}
+
+function addTask() {
+  const text = $("taskInput").value.trim();
+  if (!text) return;
+  tasks.push({text, done:false});
+  putData("acc_tasks", tasks);
+  $("taskInput").value = "";
+  renderTasks();
+}
+$("taskInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") addTask();
+});
+
+function saveFocus() {
+  const focus = $("focusInput").value.trim();
+  localStorage.setItem("acc_focus", focus);
+  renderFocus();
+}
+function renderFocus() {
+  const focus = localStorage.getItem("acc_focus") || "";
+  $("focusInput").value = focus;
+  $("focusDisplay").textContent = focus ? "Today's goal: " + focus : "";
+}
+
+const trainingItems = [
+  "Basketball skills",
+  "Shooting practice",
+  "Strength or jump training",
+  "Muay Thai",
+  "Mobility or easy recovery",
+  "Enough rest and sleep"
+];
+let trainingDone = getData("acc_training", []);
+function renderTraining() {
+  $("trainingList").innerHTML = "";
+  trainingItems.forEach((item, index) => {
+    const label = document.createElement("label");
+    label.className = "checkline";
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.checked = trainingDone.includes(index);
+    check.addEventListener("change", () => {
+      if (check.checked) trainingDone.push(index);
+      else trainingDone = trainingDone.filter(i => i !== index);
+      putData("acc_training", trainingDone);
+    });
+    const span = document.createElement("span");
+    span.textContent = item;
+    label.append(check, span);
+    $("trainingList").appendChild(label);
+  });
+}
+
+function saveText(id) {
+  localStorage.setItem("acc_" + id, $(id).value);
+  alert("Saved on this device.");
+}
+["trainingNotes", "schoolNotes", "creatorNotes"].forEach(id => {
+  $(id).value = localStorage.getItem("acc_" + id) || "";
+});
+
+renderTasks();
+renderFocus();
+renderTraining();
+</script>
+</body>
+</html>
