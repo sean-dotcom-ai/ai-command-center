@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131c">
+<title>Animation Studio — AI Command Center</title>
+<style>
+:root{color-scheme:dark;--bg:#10131c;--panel:#191e2b;--panel2:#202738;--line:#344057;--text:#f3f5fa;--muted:#aab4c5;--accent:#9baaff}
+*{box-sizing:border-box}body{margin:0;padding:16px;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}main{max-width:850px;margin:auto}h1{font-size:25px;margin:6px 0}p{color:var(--muted);line-height:1.45}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:13px 0}.preview{width:100%;aspect-ratio:9/16;background:#10131c;border-radius:10px;overflow:hidden}canvas{width:100%;height:100%;display:block}label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}input,select{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit}button{border:0;border-radius:9px;padding:12px 14px;font-weight:700;background:var(--accent);color:#10131c;margin:5px 5px 0 0}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{font-size:12px}.status{min-height:20px;color:#a9e6c8;font-size:13px}@media(max-width:520px){body{padding:11px}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<p class="hint">AI COMMAND CENTER / CREATOR TOOLS</p><h1>Animation Studio</h1>
+<p>Create a simple original animated scene directly in your browser. No paid AI credits or external services required.</p>
+<section class="panel"><div class="preview"><canvas id="stage" width="720" height="1280"></canvas></div>
+<div class="row"><button id="play">Pause</button><button class="secondary" id="restart">Restart</button></div>
+<div class="status" id="status">Ready — preview is playing.</div></section>
+<section class="panel">
+<label for="scene">Animation template</label><select id="scene"><option value="runner">Pixel-style runner</option><option value="space">Space explorer</option><option value="story">Story title reveal</option></select>
+<label for="headline">Main title</label><input id="headline" maxlength="42" value="IN THIS WORLD">
+<label for="subline">Subtitle / caption</label><input id="subline" maxlength="70" value="A new adventure begins...">
+<label for="duration">Length (seconds)</label><select id="duration"><option>10</option><option selected>15</option><option>20</option><option>30</option></select>
+<button id="apply">Apply changes</button><button class="secondary" id="record">Record video</button>
+<p class="hint">Recording uses your browser's built-in MediaRecorder. MP4 is not supported by every Android browser; this studio exports WebM when available.</p>
+</section>
+<section class="panel"><h3>How to use</h3><p>1. Pick a template and edit the words.<br>2. Tap Apply changes.<br>3. Tap Record video and let the animation finish.<br>4. Save the WebM file when your browser prompts you.</p><p class="hint">This first version animates original shapes and text. It does not yet generate realistic AI footage, characters with voices, or full Roblox 3D scenes.</p></section>
+</main>
+<script>
+const canvas=document.getElementById('stage'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+let playing=true,start=performance.now(),elapsed=0,scene='runner',title='IN THIS WORLD',subtitle='A new adventure begins...',duration=15,raf=0,recorder=null,chunks=[];
+function rounded(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function draw(t){
+ const w=720,h=1280,sec=t/1000;
+ let g=ctx.createLinearGradient(0,0,w,h);
+ if(scene==='space'){g.addColorStop(0,'#090e2c');g.addColorStop(1,'#3a2364')}
+ else if(scene==='story'){g.addColorStop(0,'#172c46');g.addColorStop(1,'#10131c')}
+ else{g.addColorStop(0,'#122f48');g.addColorStop(1,'#10131c')}
+ ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ if(scene==='space'){
+  for(let i=0;i<75;i++){let x=(i*97+Math.sin(sec+i)*18)%w,y=(i*173)%h;ctx.fillStyle='rgba(255,255,255,'+(0.25+0.55*(.5+.5*Math.sin(sec*2+i)))+')';ctx.beginPath();ctx.arc(x,y,2+(i%3),0,Math.PI*2);ctx.fill()}
+  ctx.fillStyle='#d5b8ff';ctx.beginPath();ctx.arc(520,380,105,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#8e78ca';ctx.beginPath();ctx.arc(490,350,105,0,Math.PI*2);ctx.fill();
+  let ex=160+Math.sin(sec*1.2)*65,ey=690+Math.cos(sec*1.5)*35;
+  rounded(ex-35,ey-55,70,105,24,'#f4f0ff');rounded(ex-48,ey-12,96,45,20,'#9baaff');ctx.fillStyle='#ffcf83';ctx.beginPath();ctx.moveTo(ex-18,ey+50);ctx.lineTo(ex,ey+100+Math.sin(sec*18)*16);ctx.lineTo(ex+18,ey+50);ctx.fill();
+ }else if(scene==='runner'){
+  ctx.fillStyle='#1c3650';ctx.fillRect(0,800,w,480);
+  for(let i=0;i<7;i++){let x=(i*135-(sec*180)%950+950)%950-100;let bh=150+(i*61)%220;rounded(x,800-bh,85,bh,8,'#29435f')}
+  ctx.fillStyle='#79d9b1';ctx.fillRect(0,1000,w,8);
+  let x=140+((sec*150)%420),y=940+Math.sin(sec*9)*20;
+  rounded(x-30,y-95,60,80,12,'#f4c28b');rounded(x-37,y-15,74,75,12,'#8ea5ff');
+  ctx.strokeStyle='#f4c28b';ctx.lineWidth=18;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-25,y+8);ctx.lineTo(x-45,y+70+Math.sin(sec*10)*15);ctx.moveTo(x+25,y+8);ctx.lineTo(x+43,y+65-Math.sin(sec*10)*15);ctx.stroke();
+  ctx.fillStyle='#111827';ctx.beginPath();ctx.arc(x-10,y-60,5,0,7);ctx.arc(x+10,y-60,5,0,7);ctx.fill();
+ }else{
+  for(let i=0;i<5;i++){let r=130+i*85;ctx.strokeStyle='rgba(155,170,255,'+(0.35-i*.045)+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(360,580,r+Math.sin(sec*1.5+i)*12,0,Math.PI*2);ctx.stroke()}
+  ctx.fillStyle='#8fa4ff';ctx.beginPath();ctx.arc(360,580,92+Math.sin(sec*2)*5,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#fff';ctx.font='bold 34px Arial';ctx.textAlign='center';ctx.fillText('A STORY STARTS HERE',360,760);
+ }
+ let fade=Math.min(1,sec*1.4,Math.max(0,(duration-sec)*1.5));
+ ctx.globalAlpha=fade;
+ ctx.textAlign='center';ctx.fillStyle='#fff';ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=18;
+ ctx.font='bold 54px Arial';wrap(title.toUpperCase(),360,170,610,66);
+ ctx.shadowBlur=0;ctx.font='28px Arial';ctx.fillStyle='#d9e2ff';wrap(subtitle,360,300,590,40);
+ ctx.globalAlpha=1;
+ ctx.fillStyle='rgba(255,255,255,.7)';ctx.font='18px Arial';ctx.fillText('AI COMMAND CENTER • ANIMATION STUDIO',360,1200);
+}
+function wrap(text,x,y,max,line){let words=text.split(' '),s='',yy=y;for(let word of words){let test=s? s+' '+word:word;if(ctx.measureText(test).width>max&&s){ctx.fillText(s,x,yy);s=word;yy+=line}else s=test}if(s)ctx.fillText(s,x,yy)}
+function loop(now){if(playing)elapsed=now-start;draw(elapsed);raf=requestAnimationFrame(loop)}
+function apply(){scene=$('scene').value;title=$('headline').value||'ANIMATION';subtitle=$('subline').value;duration=Number($('duration').value);elapsed=0;start=performance.now();draw(0)}
+$('apply').onclick=apply;
+$('play').onclick=()=>{playing=!playing;if(playing)start=performance.now()-elapsed;$('play').textContent=playing?'Pause':'Play';$('status').textContent=playing?'Preview is playing.':'Preview paused.'};
+$('restart').onclick=()=>{elapsed=0;start=performance.now();playing=true;$('play').textContent='Pause';draw(0)};
+$('record').onclick=()=>{
+ if(!canvas.captureStream||!window.MediaRecorder){$('status').textContent='This browser cannot record the animation. Try Chrome on Android.';return}
+ if(recorder&&recorder.state==='recording'){recorder.stop();return}
+ apply();chunks=[];let stream=canvas.captureStream(30),mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
+ try{recorder=new MediaRecorder(stream,{mimeType:mime})}catch(e){$('status').textContent='Recording is not supported by this browser.';return}
+ recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ recorder.onstop=()=>{let blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='animation-studio.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);$('status').textContent='Recording finished. Check your Downloads folder.';stream.getTracks().forEach(track=>track.stop())};
+ recorder.start();playing=true;start=performance.now();$('play').textContent='Pause';$('status').textContent='Recording… the video will save automatically after '+duration+' seconds.';
+ let endAt=performance.now()+duration*1000;
+ const check=()=>{if(!recorder||recorder.state!=='recording')return;if(performance.now()>=endAt)recorder.stop();else setTimeout(check,200)};check();
+};
+apply();requestAnimationFrame(loop);
+</script></body></html>
