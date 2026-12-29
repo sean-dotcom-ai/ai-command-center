@@ -1,34 +1,27 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10131c"><title>Animation Studio · AI Command Center</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10131c"><title>Animation Studio · AI Command Center</title>
 <style>
-:root{color-scheme:dark;--bg:#10131c;--panel:#191e2b;--line:#30394d;--text:#f3f5fa;--muted:#aab4c6;--accent:#8b9cff}
-*{box-sizing:border-box}body{margin:0;padding:16px;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}main{max-width:1000px;margin:auto}h1{font-size:24px;margin:4px 0}p{color:var(--muted);line-height:1.45}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}label{display:block;color:var(--muted);font-size:13px}input,select,textarea{width:100%;margin:6px 0 10px;padding:11px;border:1px solid var(--line);border-radius:9px;background:#202738;color:var(--text);font:inherit}button{padding:11px 14px;border:0;border-radius:9px;background:var(--accent);color:#10131c;font-weight:bold;margin:3px;cursor:pointer}.secondary{background:#293247;color:var(--text);border:1px solid var(--line)}canvas{display:block;width:100%;aspect-ratio:9/16;max-height:72vh;background:#080b12;border-radius:12px;object-fit:contain}.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.small{font-size:12px;color:var(--muted)}#status{min-height:20px;color:#9ee0bd}@media(min-width:700px){.layout{display:grid;grid-template-columns: minmax(260px, .8fr) minmax(300px,1.2fr);gap:14px}.tools{grid-template-columns:1fr}}
-</style></head>
-<body><main>
-<p class="small">AI COMMAND CENTER / CREATOR TOOLS</p><h1>Animation Studio — Prototype 1</h1>
-<p>A browser-based animation engine. It draws scenes in real time and can record the animation as a WebM video. It works locally in your browser; no paid AI credits or API key.</p>
+:root{color-scheme:dark;--bg:#10131c;--panel:#191e2b;--line:#30394d;--text:#f3f5fa;--muted:#aab4c6;--accent:#8b9cff}*{box-sizing:border-box}body{margin:0;padding:14px;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}main{max-width:1100px;margin:auto}h1{font-size:24px;margin:4px 0}p{color:var(--muted);line-height:1.45}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}.layout{display:grid;grid-template-columns:minmax(0, .85fr) minmax(300px,1.15fr);gap:14px}.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}label{display:block;color:var(--muted);font-size:13px}input,select,textarea{width:100%;margin:6px 0 10px;padding:11px;border:1px solid var(--line);border-radius:9px;background:#202738;color:var(--text);font:inherit}button{padding:11px 14px;border:0;border-radius:9px;background:var(--accent);color:#10131c;font-weight:bold;margin:3px;cursor:pointer}.secondary{background:#293247;color:var(--text);border:1px solid var(--line)}canvas{display:block;width:100%;aspect-ratio:9/16;max-height:78vh;background:#080b12;border-radius:12px;object-fit:contain}.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.small{font-size:12px;color:var(--muted)}#status{min-height:20px;color:#9ee0bd}#download{display:inline-block;color:#b8c4ff;padding:10px}@media(max-width:760px){.layout{grid-template-columns:1fr}.tools{grid-template-columns:1fr 1fr}canvas{max-height:68vh}}
+</style></head><body><main>
+<p class="small">AI COMMAND CENTER / CREATOR TOOLS</p><h1>Animation Studio — Prototype 2</h1>
+<p>Build a short animated story, preview each shot, then record it as a WebM video. Free procedural animation; no API key or paid credits.</p>
 <div class="layout"><section>
-<div class="panel"><h3>Story setup</h3>
+<div class="panel"><h3>Project</h3>
 <label>Story title<input id="title" value="DON'T LOOK OUTSIDE"></label>
-<label>Visual style<select id="style"><option value="roblox">Blocky 3D-inspired</option><option value="pixel">Pixel-art</option><option value="comic">Comic-book</option><option value="neon">Neon sci-fi</option><option value="storybook">Storybook</option></select></label>
-<label>Character name<input id="hero" value="ETHAN"></label>
-<label>Caption / narration<textarea id="caption" rows="3">I moved into a new town. My landlord gave me one strange warning...</textarea></label>
-<label>Scene<select id="scene"><option value="0">1 — The quiet street</option><option value="1">2 — The warning</option><option value="2">3 — Midnight</option><option value="3">4 — The visitor</option><option value="4">5 — The final knock</option></select></label>
-<div class="row"><button id="preview">Preview scene</button><button class="secondary" id="play">Play story</button><button class="secondary" id="pause">Pause</button></div>
+<div class="tools"><label>Visual treatment<select id="style"><option value="roblox">Blocky cinematic</option><option value="pixel">Pixel texture</option><option value="comic">Comic ink</option><option value="neon">Neon night</option><option value="storybook">Storybook</option></select></label>
+<label>Video length<select id="length"><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60" selected>60 seconds</option><option value="75">75 seconds</option></select></label></div>
+<label>Main character<input id="hero" value="ETHAN"></label>
+<label>Scene to edit<select id="scene"><option value="0">1 — The quiet street</option><option value="1">2 — The warning</option><option value="2">3 — Midnight</option><option value="3">4 — The visitor</option><option value="4">5 — The final knock</option></select></label>
+<label>Scene caption<textarea id="caption" rows="3"></textarea></label>
+<div class="row"><button id="saveCaption">Save scene caption</button><button class="secondary" id="preview">Preview shot</button></div>
+<div class="row"><button id="play">Play full story</button><button class="secondary" id="pause">Pause</button><button class="secondary" id="restart">Restart</button></div>
 </div>
-<div class="panel"><h3>Export</h3><p class="small">Record the full five-scene animation. Keep this page open while it records.</p>
-<label>Video length<select id="length"><option value="25">25 seconds (test)</option><option value="40">40 seconds</option><option value="60">60 seconds</option></select></label>
-<button id="record">Record video</button><a id="download" hidden>Download your animation</a><p id="status" class="small">Ready. Tap Play story to preview.</p>
-</div>
-</section>
-<section class="panel"><canvas id="screen" width="720" height="1280"></canvas><p class="small">Preview is generated with Canvas drawing. This prototype uses procedural 2D animation with depth-style shapes, not a full 3D renderer.</p></section></div>
+<div class="panel"><h3>Export video</h3><p class="small">The export follows the selected video length and keeps the five scenes in order. Keep this tab open until recording finishes.</p><button id="record">Record video</button><a id="download" hidden>Download video</a><p id="status" class="small">Ready. Preview a shot or play the story.</p></div>
+<div class="panel"><h3>Current limits</h3><p class="small">This is a self-contained 2D canvas engine with layered, 3D-inspired shapes and motion. It is not yet a full 3D model renderer or a text-to-video AI. New styles, characters, and camera effects can be added in code.</p></div>
+</section><section class="panel"><canvas id="screen" width="720" height="1280"></canvas><p class="small">Vertical 9:16 preview · designed for Shorts, Reels, and TikTok</p></section></div>
 </main>
 <script>
-const canvas=document.getElementById('screen'),ctx=canvas.getContext('2d');
-const $=id=>document.getElementById(id);let running=false,started=0,elapsed=0,raf=0,recording=false;
+const canvas=document.getElementById('screen'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
 const scenes=[
 {caption:"I moved into a new town. Everything seemed normal...",place:"street"},
 {caption:"My landlord gave me one strange warning: never look outside after midnight.",place:"hall"},
@@ -36,37 +29,46 @@ const scenes=[
 {caption:"A dark figure stood outside. Then my phone lit up.",place:"window"},
 {caption:"Someone knocked on my bedroom door. But I was alone.",place:"door"}
 ];
+let running=false,raf=0,elapsed=0,lastStart=0,recording=false;
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
-function text(t,x,y,size=34,color='#fff',align='center'){ctx.fillStyle=color;ctx.font='bold '+size+'px Arial';ctx.textAlign=align;ctx.fillText(t,x,y)}
-function block(x,y,w,h,c,depth=14){rect(x,y,w,h,c);ctx.fillStyle='rgba(0,0,0,.22)';ctx.beginPath();ctx.moveTo(x+w,y);ctx.lineTo(x+w+depth,y-depth);ctx.lineTo(x+w+depth,y+h-depth);ctx.lineTo(x+w,y+h);ctx.fill();ctx.fillStyle='rgba(255,255,255,.12)';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+depth,y-depth);ctx.lineTo(x+w+depth,y-depth);ctx.lineTo(x+w,y);ctx.fill()}
-function avatar(x,y,scale=1,shadow=false){ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);if(shadow){block(-48,-180,96,175,'#08090d',12);rect(-27,-198,54,38,'#08090d');rect(-18,-185,9,7,'#e8f4ff');rect(12,-185,9,7,'#e8f4ff')}else{block(-45,-155,90,105,'#2867b5',10);block(-40,-215,80,65,'#d9a879',9);rect(-27,-190,10,9,'#171717');rect(15,-190,10,9,'#171717');rect(-37,-50,30,85,'#202938');rect(8,-50,30,85,'#202938');rect(-52,30,48,15,'#11151c');rect(5,30,48,15,'#11151c');rect(-78,-145,30,90,'#d9a879');rect(48,-145,30,90,'#d9a879')}ctx.restore()}
-function drawScene(index,time){const s= scenes[index],style=$('style').value;let bg=['#172b42','#171c2c','#080e20','#050812','#05070d'][index];rect(0,0,720,1280,bg);
-if(style==='pixel'){ctx.imageSmoothingEnabled=false}else{ctx.imageSmoothingEnabled=true}
-if(style==='neon'){rect(0,0,720,1280,'#090b25');for(let i=0;i<9;i++){rect(i*90,0,2,1280,'rgba(0,245,255,.12)')} }
-if(index===0){rect(0,850,720,430,style==='storybook'?'#536c55':'#273344');for(let i=0;i<4;i++){block(25+i*180,560,130,290,style==='comic'?'#a34c55':'#34465f',18);rect(48+i*180,610,40,65,'#e4c78a');rect(102+i*180,610,35,65,'#e4c78a')}avatar(355,1040,1.2);text('A QUIET TOWN',360,170,42)}
-if(index===1){rect(0,0,720,1280,'#151a27');rect(70,150,580,1050,'#252c3b');block(270,340,180,670,'#443c3a',18);avatar(350,990,1.1);avatar(540,990,.9,true);text('THE WARNING',360,160,42)}
-if(index===2){rect(0,0,720,1280,'#080e1e');rect(70,170,580,1030,'#1b2334');rect(430,280,200,260,'#101a2b');rect(445,295,170,230,'#6d91b5');rect(450,300,160,220,'#0b1527');block(120,900,470,160,'#394256',15);avatar(340,910,1.0);text('12:00 AM',360,150,54,'#d7e4ff')}
-if(index===3){rect(0,0,720,1280,'#080b15');rect(75,190,570,960,'#1b2231');rect(420,290,190,290,'#182b42');rect(435,305,160,260,'#0b172a');avatar(345,1010,1);avatar(510,700,1.15,true);text('WHO IS THAT?',360,160,42,'#f3f5fa')}
-if(index===4){rect(0,0,720,1280,'#05070c');rect(80,150,560,1060,'#171d2a');rect(245,260,230,800,'#080b12');avatar(360,1030,1);ctx.fillStyle='rgba(255,255,255,.08)';ctx.beginPath();ctx.arc(360,650,220,0,Math.PI*2);ctx.fill();text('KNOCK. KNOCK.',360,155,42)}
-// cinematic lighting and style treatments
-if(style==='comic'){ctx.strokeStyle='#050505';ctx.lineWidth=12;ctx.strokeRect(8,8,704,1264);for(let i=0;i<18;i++){ctx.fillStyle='rgba(0,0,0,.12)';ctx.beginPath();ctx.arc((i*83)%720,(i*137)%1280,3,0,7);ctx.fill()}}
-if(style==='storybook'){ctx.fillStyle='rgba(255,220,160,.12)';ctx.fillRect(0,0,720,1280)}
-if(style==='pixel'){ctx.fillStyle='rgba(255,255,255,.08)';for(let y=0;y<1280;y+=8)ctx.fillRect(0,y,720,1)}
-// caption plate
-rect(30,1060,660,170,'rgba(0,0,0,.72)');text($('hero').value.toUpperCase(),360,1105,22,'#9eafff');let cap=$('caption').value||s.caption;wrap(cap,360,1155,590,36);
-const pulse=.5+.5*Math.sin(time*2.5);if(index>=2){ctx.fillStyle='rgba(0,0,0,'+(.12+pulse*.13)+')';ctx.fillRect(0,0,720,1280)}
+function txt(t,x,y,size=34,color='#fff',align='center'){ctx.fillStyle=color;ctx.font='bold '+size+'px Arial';ctx.textAlign=align;ctx.fillText(t,x,y)}
+function block(x,y,w,h,c,d=14){rect(x,y,w,h,c);ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.moveTo(x+w,y);ctx.lineTo(x+w+d,y-d);ctx.lineTo(x+w+d,y+h-d);ctx.lineTo(x+w,y+h);ctx.fill();ctx.fillStyle='rgba(255,255,255,.12)';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+d,y-d);ctx.lineTo(x+w+d,y-d);ctx.lineTo(x+w,y);ctx.fill()}
+function person(x,y,scale=1,shadow=false,bob=0){ctx.save();ctx.translate(x,y+bob);ctx.scale(scale,scale);if(shadow){block(-48,-180,96,175,'#08090d',12);rect(-27,-198,54,38,'#08090d');rect(-18,-185,9,7,'#e8f4ff');rect(12,-185,9,7,'#e8f4ff')}else{block(-45,-155,90,105,'#2867b5',10);block(-40,-215,80,65,'#d9a879',9);rect(-27,-190,10,9,'#171717');rect(15,-190,10,9,'#171717');rect(-37,-50,30,85,'#202938');rect(8,-50,30,85,'#202938');rect(-52,30,48,15,'#11151c');rect(5,30,48,15,'#11151c');rect(-78,-145,30,90,'#d9a879');rect(48,-145,30,90,'#d9a879')}ctx.restore()}
+function wrap(str,x,y,max,line){ctx.font='bold 30px Arial';ctx.textAlign='center';let words=str.split(' '),lines=[],cur='';for(const w of words){let test=cur?cur+' '+w:w;if(ctx.measureText(test).width>max&&cur){lines.push(cur);cur=w}else cur=test}if(cur)lines.push(cur);lines.slice(0,3).forEach((l,i)=>txt(l,x,y+i*line,28))}
+function drawScene(i,t,progress=0){let style=$('style').value,shake=i>=2&&i!==3?Math.sin(t*17)*5:0,zoom=1+Math.sin(progress*Math.PI)*.035;ctx.save();ctx.translate(360+shake,640);ctx.scale(zoom,zoom);ctx.translate(-360,-640);
+let bg=['#172b42','#171c2c','#080e20','#050812','#05070d'][i];rect(0,0,720,1280,bg);
+if(style==='neon'){rect(0,0,720,1280,'#090b25');for(let x=0;x<720;x+=90)rect(x,0,2,1280,'rgba(0,245,255,.13)')}
+if(i===0){rect(0,850,720,430,style==='storybook'?'#536c55':'#273344');for(let n=0;n<4;n++){block(25+n*180,560,130,290,style==='comic'?'#a34c55':'#34465f',18);rect(48+n*180,610,40,65,'#e4c78a');rect(102+n*180,610,35,65,'#e4c78a')}person(355+Math.sin(t*2)*8,1040,1.2,false,Math.sin(t*4)*4);txt('A QUIET TOWN',360,170,42)}
+if(i===1){rect(70,150,580,1050,'#252c3b');block(270,340,180,670,'#443c3a',18);person(350,990,1.1);person(540,990,.9,true);txt('THE WARNING',360,160,42)}
+if(i===2){rect(70,170,580,1030,'#1b2334');rect(430,280,200,260,'#101a2b');rect(445,295,170,230,'#6d91b5');rect(450,300,160,220,'#0b1527');block(120,900,470,160,'#394256',15);person(340,910,1, false,Math.sin(t*2)*2);txt('12:00 AM',360,150,54,'#d7e4ff')}
+if(i===3){rect(75,190,570,960,'#1b2231');rect(420,290,190,290,'#182b42');rect(435,305,160,260,'#0b172a');person(345,1010,1);let reveal=Math.min(1,Math.max(0,(progress-.18)*3));ctx.globalAlpha=reveal;person(510,700,1.15,true);ctx.globalAlpha=1;txt('WHO IS THAT?',360,160,42)}
+if(i===4){rect(80,150,560,1060,'#171d2a');rect(245,260,230,800,'#080b12');person(360,1030,1);ctx.fillStyle='rgba(255,255,255,.08)';ctx.beginPath();ctx.arc(360,650,220,0,Math.PI*2);ctx.fill();txt('KNOCK. KNOCK.',360,155,42)}
+if(style==='comic'){ctx.strokeStyle='#050505';ctx.lineWidth=12;ctx.strokeRect(8,8,704,1264);for(let n=0;n<18;n++){ctx.fillStyle='rgba(0,0,0,.13)';ctx.beginPath();ctx.arc((n*83)%720,(n*137)%1280,3,0,7);ctx.fill()}}
+if(style==='storybook'){rect(0,0,720,1280,'rgba(255,220,160,.10)')}
+if(style==='pixel'){for(let y=0;y<1280;y+=8)rect(0,y,720,1,'rgba(255,255,255,.08)')}
+let pulse=.5+.5*Math.sin(t*2.5);if(i>=2){rect(0,0,720,1280,'rgba(0,0,0,'+(.08+pulse*.1)+')')}
+ctx.restore();
+// title and subtitle overlays
+rect(30,25,660,70,'rgba(0,0,0,.48)');txt($('title').value.toUpperCase(),360,72,25,'#fff');
+rect(30,1060,660,190,'rgba(0,0,0,.78)');txt($('hero').value.toUpperCase(),360,1105,22,'#9eafff');wrap(scenes[i].caption,360,1155,590,36);
+if(i===3&&progress>.35){let a=Math.min(1,(progress-.35)*4);ctx.globalAlpha=a;rect(75,850,570,120,'#dce7f5');txt("DON'T LOOK OUTSIDE.",360,920,28,'#111827');ctx.globalAlpha=1}
 }
-function wrap(str,x,y,max,line){ctx.font='bold 30px Arial';ctx.textAlign='center';let words=str.split(' '),lines=[],cur='';for(const w of words){let test=cur?cur+' '+w:w;if(ctx.measureText(test).width>max&&cur){lines.push(cur);cur=w}else cur=test}if(cur)lines.push(cur);lines.slice(0,2).forEach((l,i)=>text(l,x,y+i*line,30))}
-function frame(now){if(!running)return;elapsed=(now-started)/1000;let idx=Math.min(4,Math.floor(elapsed/5));drawScene(idx,elapsed);if(elapsed>=25){running=false;return}raf=requestAnimationFrame(frame)}
-$('preview').onclick=()=>{running=false;drawScene(+$('scene').value,0);$('status').textContent='Scene preview ready.'};
-$('play').onclick=()=>{running=true;started=performance.now()-elapsed*1000;cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)};
-$('pause').onclick=()=>{running=false;cancelAnimationFrame(raf);$('status').textContent='Paused.'};
-$('scene').onchange=()=>{running=false;drawScene(+$('scene').value,0)};
+function storyFrame(sec,total){let sceneDuration=total/5,i=Math.min(4,Math.floor(sec/sceneDuration)),local=(sec-i*sceneDuration)/sceneDuration;drawScene(i,sec,local)}
+function pause(){running=false;cancelAnimationFrame(raf)}
+function tick(now){if(!running)return;elapsed=(now-lastStart)/1000;let total=+$('length').value;storyFrame(Math.min(elapsed,total),total);if(elapsed>=total){pause();$('status').textContent='Story preview finished.';return}raf=requestAnimationFrame(tick)}
+function start(){pause();running=true;lastStart=performance.now()-elapsed*1000;$('status').textContent='Playing story…';raf=requestAnimationFrame(tick)}
+function loadCaption(){ $('caption').value=scenes[+$('scene').value].caption}
+$('scene').onchange=()=>{pause();loadCaption();drawScene(+$('scene').value,0)};
+$('saveCaption').onclick=()=>{scenes[+$('scene').value].caption=$('caption').value.trim()||scenes[+$('scene').value].caption;$('status').textContent='Caption saved for this scene.';drawScene(+$('scene').value,0)};
+$('preview').onclick=()=>{pause();drawScene(+$('scene').value,0);$('status').textContent='Shot preview ready.'};
 $('style').onchange=()=>drawScene(+$('scene').value,0);
-$('caption').oninput=()=>{if(!running)drawScene(+$('scene').value,0)};
-$('record').onclick=async()=>{if(!canvas.captureStream||!window.MediaRecorder){$('status').textContent='Video recording is not supported in this browser. Try Chrome.';return}
-const seconds=+$('length').value,stream=canvas.captureStream(30);let mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';let rec;try{rec=new MediaRecorder(stream,{mimeType:mime})}catch(e){$('status').textContent='Could not start recording on this browser.';return}
-let chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{let blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=$('download');a.href=url;a.download='animation-studio-story.webm';a.textContent='Download your video';a.hidden=false;$('status').textContent='Video ready. Tap Download your video.';stream.getTracks().forEach(t=>t.stop())};
-$('status').textContent='Recording animation… keep this page open.';rec.start();let start=performance.now();function capture(t){let sec=(t-start)/1000,storyTime=sec/seconds*25,idx=Math.min(4,Math.floor(storyTime/5));drawScene(idx,storyTime);if(sec<seconds)requestAnimationFrame(capture);else rec.stop()}requestAnimationFrame(capture)};
-drawScene(0,0);
+$('play').onclick=()=>{elapsed=0;start()};
+$('pause').onclick=()=>{pause();$('status').textContent='Paused.'};
+$('restart').onclick=()=>{elapsed=0;start()};
+$('record').onclick=async()=>{if(recording)return;if(!canvas.captureStream||!window.MediaRecorder){$('status').textContent='Recording is not supported here. Try Chrome.';return}
+recording=true;pause();let total=+$('length').value,stream=canvas.captureStream(30),mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm',rec;
+try{rec=new MediaRecorder(stream,{mimeType:mime})}catch(e){recording=false;$('status').textContent='Could not start recording in this browser.';return}
+let chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};rec.onerror=()=>{$('status').textContent='Recording error. Try a shorter export or Chrome.';recording=false};rec.onstop=()=>{let blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=$('download');a.href=url;a.download='animation-studio-story.webm';a.hidden=false;a.textContent='Download your video';$('status').textContent='Video ready. Tap Download your video.';stream.getTracks().forEach(x=>x.stop());recording=false};
+$('download').hidden=true;$('status').textContent='Recording '+total+' seconds… keep this tab open.';rec.start(250);let startAt=performance.now();function capture(now){let sec=(now-startAt)/1000;storyFrame(Math.min(sec,total),total);if(sec<total)requestAnimationFrame(capture);else rec.stop()}requestAnimationFrame(capture)};
+loadCaption();drawScene(0,0);
 </script></body></html>
